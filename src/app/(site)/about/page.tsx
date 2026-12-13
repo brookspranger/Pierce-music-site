@@ -22,19 +22,10 @@ export default function AboutPage() {
         </p>
       </header>
       <section className="section tight">
-        <div className="latest">
-          <Photo
-            priority
-            width={1255}
-            height={1056}
-            sizes="(max-width: 800px) 100vw, 560px"
-            src="/images/pierce/03-bw-gibson-hollowbody.jpg"
-            alt="Black-and-white portrait of Pierce with a Gibson hollowbody guitar"
-          />
-          <div className="photo-row pair">
-            <Photo width={1175} height={1152} src="/images/pierce/08-red-curtain-hat-mic-cropped.jpg" alt="Cropped portrait of Pierce in a hat at a microphone against a red curtain" />
-            <Photo width={1100} height={833} src="/images/pierce/09-amber-seated-cropped.jpg" alt="Cropped portrait of Pierce seated in amber light" />
-          </div>
+        <div className="photo-row">
+          <Photo frame="stage" priority position="center 24%" src="/images/pierce/03-bw-gibson-hollowbody.jpg" alt="Black-and-white portrait of Pierce with a Gibson hollowbody guitar" />
+          <Photo frame="stage" position="66% 46%" src="/images/pierce/08-red-curtain-hat-mic.jpg" alt="Pierce in a hat singing into a microphone against a red curtain, a bandmate beside him" />
+          <Photo frame="stage" position="center 28%" src="/images/pierce/09-amber-seated-cropped.jpg" alt="Pierce seated in amber light with a guitar" />
         </div>
         <div className="prose section-narrow">
           {BIO_FULL.map((paragraph) => (

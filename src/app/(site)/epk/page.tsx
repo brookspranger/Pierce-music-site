@@ -7,14 +7,14 @@ import { getSettings } from "@/lib/data";
 export const dynamic = "force-dynamic";
 
 const PRESS_PHOTOS = [
-  { file: "01-aviators-talkbox-hero.jpg", width: 1440, height: 1920, label: "Aviators and talkbox", alt: "Pierce in aviators singing into a talkbox microphone" },
-  { file: "03-bw-gibson-hollowbody.jpg", width: 1255, height: 1056, label: "Gibson hollowbody", alt: "Black-and-white portrait of Pierce with a Gibson hollowbody guitar" },
-  { file: "04-bw-slide-guitar.jpg", width: 1440, height: 967, label: "Slide guitar", alt: "Black-and-white photo of Pierce playing slide guitar" },
-  { file: "05-barefoot-brickhouse.jpg", width: 1216, height: 1520, label: "Brick house", alt: "Pierce barefoot outside a brick house" },
-  { file: "06-red-stage-hat-portrait.jpg", width: 1152, height: 2048, label: "Red stage", alt: "Portrait of Pierce in a hat on a red-lit stage" },
-  { file: "08-red-curtain-hat-mic-cropped.jpg", width: 1175, height: 1152, label: "Red curtain", alt: "Cropped portrait of Pierce in a hat at a microphone against a red curtain" },
-  { file: "09-amber-seated-cropped.jpg", width: 1100, height: 833, label: "Amber light", alt: "Cropped portrait of Pierce seated in amber light" },
-  { file: "11-sunflower-aviators-mic.jpg", width: 1289, height: 866, label: "Sunflowers", alt: "Pierce in aviators at a microphone with sunflowers" },
+  { file: "01-aviators-talkbox-hero.jpg", position: "center 18%", label: "Aviators and talkbox", alt: "Pierce in aviators singing into a talkbox microphone" },
+  { file: "03-bw-gibson-hollowbody.jpg", position: "center 24%", label: "Gibson hollowbody", alt: "Black-and-white portrait of Pierce with a Gibson hollowbody guitar" },
+  { file: "04-bw-slide-guitar.jpg", position: "40% 18%", label: "Slide guitar", alt: "Black-and-white photo of Pierce playing slide guitar" },
+  { file: "05-barefoot-brickhouse.jpg", position: "center 12%", label: "Brick house", alt: "Pierce barefoot outside a brick house" },
+  { file: "06-red-stage-hat-portrait.jpg", position: "center 6%", label: "Red stage", alt: "Portrait of Pierce in a hat on a red-lit stage" },
+  { file: "08-red-curtain-hat-mic.jpg", position: "66% 46%", label: "Red curtain", alt: "Pierce in a hat singing into a microphone against a red curtain, a bandmate beside him" },
+  { file: "09-amber-seated-cropped.jpg", position: "center 28%", label: "Amber light", alt: "Pierce seated in amber light with a guitar" },
+  { file: "11-sunflower-aviators-mic.jpg", position: "center 42%", label: "Sunflowers", alt: "Pierce in aviators at a microphone with sunflowers" },
 ] as const;
 
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export default async function EpkPage() {
         <div className="press-grid">
           {PRESS_PHOTOS.map((photo) => (
             <article key={photo.file}>
-              <Photo src={`/images/pierce/${photo.file}`} alt={photo.alt} width={photo.width} height={photo.height} />
+              <Photo frame="stage" position={photo.position} src={`/images/pierce/${photo.file}`} alt={photo.alt} sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 25vw" />
               <h3>{photo.label}</h3>
               <a className="button ghost" href={`/images/pierce/${photo.file}`} download>
                 Download

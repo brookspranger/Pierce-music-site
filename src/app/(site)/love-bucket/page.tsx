@@ -16,16 +16,16 @@ export default function LoveBucketPage() {
       </header>
       <section className="section tight">
         <Photo
+          frame="stage"
           priority
-          width={1620}
-          height={1080}
+          position="center 36%"
           sizes="(max-width: 800px) 100vw, 1100px"
           src="/images/pierce/16-live-band-club-stage.jpg"
           alt="Love Bucket on a club stage, Pierce at center in a hat with a talkbox, bandmates on either side"
         />
         <div className="photo-row pair">
-          <Photo width={768} height={960} src="/images/pierce/12-shark-mural-live.jpg" alt="Pierce performing live in front of a shark mural" />
-          <Photo width={1440} height={1910} src="/images/pierce/13-dark-club-aviators-guitar.jpg" alt="Pierce in aviators playing guitar in a dark club" />
+          <Photo position="center 20%" src="/images/pierce/12-shark-mural-live.jpg" alt="Pierce performing live in front of a shark mural" />
+          <Photo position="center 4%" src="/images/pierce/13-dark-club-aviators-guitar.jpg" alt="Pierce in aviators playing guitar in a dark club" />
         </div>
         <div className="split" style={{ marginTop: "1rem" }}>
           <article className="card">

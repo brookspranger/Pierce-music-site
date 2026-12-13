@@ -39,9 +39,9 @@ export default function MusicPage() {
 
       <section className="section tight">
         <div className="photo-row">
-          <Photo width={1440} height={967} src="/images/pierce/04-bw-slide-guitar.jpg" alt="Black-and-white photo of Pierce playing slide guitar" />
-          <Photo width={1536} height={2048} src="/images/pierce/07-live-closeup-mic.jpg" alt="Close live photo of Pierce at a microphone" />
-          <Photo width={1282} height={857} src="/images/pierce/10-sunflower-slide-guitar.jpg" alt="Pierce playing slide guitar beside sunflowers" />
+          <Photo frame="stage" position="40% 18%" src="/images/pierce/04-bw-slide-guitar.jpg" alt="Black-and-white photo of Pierce playing slide guitar" />
+          <Photo frame="stage" position="center 24%" src="/images/pierce/07-live-closeup-mic.jpg" alt="Close live photo of Pierce at a microphone" />
+          <Photo frame="stage" position="58% 42%" src="/images/pierce/10-sunflower-slide-guitar.jpg" alt="Pierce playing slide guitar beside sunflowers" />
         </div>
       </section>
 
