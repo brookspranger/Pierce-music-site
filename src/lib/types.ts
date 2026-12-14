@@ -55,6 +55,17 @@ export type Settings = {
   senderRole: string;
 };
 
+export type ShowAct = "pierce" | "love_bucket";
+
+export type Show = {
+  id: string;
+  showDate: string;
+  venue: string;
+  city: string;
+  ticketUrl: string;
+  act: ShowAct;
+};
+
 export type DeskRole = "admin" | "member";
 
 export type ManagerUser = {

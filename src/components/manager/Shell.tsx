@@ -11,6 +11,7 @@ export function Shell({ user, children }: { user: ManagerUser; children: React.R
         </Link>
         <nav className="nav" aria-label="Manager">
           <Link href="/manager">Submissions</Link>
+          <Link href="/manager/shows">Shows</Link>
           <Link href="/manager/pitches">Pitches & press</Link>
           <Link href="/manager/account">Account</Link>
           <Link href="/">View site</Link>

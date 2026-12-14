@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import { FollowLinks } from "@/components/site/FollowLinks";
 import { Photo } from "@/components/site/Photo";
 import { LINKS } from "@/lib/copy";
-
-export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   return (
@@ -19,13 +17,13 @@ export default function HomePage() {
             <span aria-hidden="true">→</span>
             <span>Nashville</span>
           </p>
-          <p className="genres">Blues, folk, soul, and roots-rock. He leads Love Bucket.</p>
+          <p className="genres">Blues, folk, soul, and roots-rock. He leads Love Bucket. This is the place for his music.</p>
           <div className="cta-row">
-            <Link className="cta cta-solid" href="/music">Listen</Link>
+            <Link className="cta cta-solid" href="/releases">Listen</Link>
             <Link className="cta cta-line" href="/epk">Press Kit / Booking</Link>
           </div>
           <div className="jump-row">
-            <Link href="/music">Music</Link>
+            <Link href="/releases">Releases</Link>
             <Link href="/love-bucket">Love Bucket</Link>
             <Link href="/about">About</Link>
             <Link href="/epk">Press Kit</Link>
@@ -43,24 +41,31 @@ export default function HomePage() {
       </section>
 
       <section className="paper section tight">
-        <article className="feature-card">
-          <Image
-            src="/press/boil-my-blood-cover.jpg"
-            alt="Cover art for Boil My Blood, with mirrored red and white lettering around an illustrated hand holding a heart"
-            width={280}
-            height={280}
-          />
-          <div>
-            <p className="kicker">Latest release</p>
-            <h2>Boil My Blood</h2>
-            <p>November 13, 2026 · Folk-blues solo single · 3:50 · Self-produced</p>
-            <Link className="button" href="/music">Play and stream</Link>
-          </div>
-        </article>
-        <div className="photo-row">
-          <Photo position="center 18%" src="/images/pierce/02-aviators-hollowbody-wide.jpg" alt="Portrait of Pierce in aviators with a hollowbody guitar" />
-          <Photo position="center 16%" src="/images/pierce/05-barefoot-brickhouse.jpg" alt="Pierce barefoot outside a brick house" />
-          <Photo position="center 8%" src="/images/pierce/06-red-stage-hat-portrait.jpg" alt="Portrait of Pierce in a hat on a red-lit stage" />
+        <div className="hub-grid">
+          <Link className="hub-tile" href="/shows">
+            <Photo frame="fill" position="center 8%" src="/images/pierce/06-red-stage-hat-portrait.jpg" alt="" sizes="(max-width: 800px) 100vw, 30vw" />
+            <span>Upcoming Shows</span>
+          </Link>
+          <Link className="hub-tile" href="/releases">
+            <Photo frame="fill" position="center 18%" src="/images/pierce/02-aviators-hollowbody-wide.jpg" alt="" sizes="(max-width: 800px) 100vw, 30vw" />
+            <span>New Releases</span>
+          </Link>
+          <Link className="hub-tile" href="/love-bucket">
+            <Photo frame="fill" position="center 20%" src="/images/pierce/12-shark-mural-live.jpg" alt="" sizes="(max-width: 800px) 100vw, 30vw" />
+            <span>Love Bucket</span>
+          </Link>
+          <Link className="hub-tile" href="/purple-moon">
+            <Photo frame="fill" position="66% 46%" src="/images/pierce/08-red-curtain-hat-mic.jpg" alt="" sizes="(max-width: 800px) 100vw, 40vw" />
+            <span>Pierce and the Purple Moon</span>
+          </Link>
+          <Link className="hub-tile" href="/green-lung-records">
+            <Photo frame="fill" position="58% 42%" src="/images/pierce/10-sunflower-slide-guitar.jpg" alt="" sizes="(max-width: 800px) 100vw, 40vw" />
+            <span>Green Lung Records</span>
+          </Link>
+        </div>
+        <div className="follow-block">
+          <h2>Find and follow</h2>
+          <FollowLinks />
         </div>
       </section>
     </main>

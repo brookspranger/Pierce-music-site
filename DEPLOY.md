@@ -27,6 +27,7 @@ Do not set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, or 
    - `migrations/001_init.sql` — tables and the outlet list. The `brooks` desk user is created with **no password**.
    - `migrations/002_login_attempts.sql` — sign-in rate limiting.
    - `migrations/003_desk_security.sql` — admin role, public contact details, and row level security.
+   - `migrations/004_shows.sql` — show dates for the public Shows page. No dates are seeded.
 4. Leave the Data API off for these tables. The migration enables row level security and grants no policies, so the anon key cannot read accounts or sessions if the API is turned on later. The app connects as the database user, which bypasses row level security.
 
 ## Vercel

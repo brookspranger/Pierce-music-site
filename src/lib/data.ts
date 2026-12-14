@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { sql } from "./db";
 import { hashPassword } from "./auth";
-import type { ManagerUser, Outlet, Settings, Status, Territory } from "./types";
+import type { ManagerUser, Outlet, Settings, Show, ShowAct, Status, Territory } from "./types";
 
 type OutletRow = {
   id: string;
@@ -255,4 +255,47 @@ export async function changePassword(userId: string, sessionId: string, nextPass
   const passwordHash = await hashPassword(nextPassword);
   await sql("update users set password_hash = $1, must_change_password = false where id = $2", [passwordHash, userId]);
   await sql("delete from sessions where user_id = $1 and id <> $2", [userId, sessionId]);
+}
+
+const SHOW_SELECT = `select
+  id,
+  to_char(show_date, 'YYYY-MM-DD') as "showDate",
+  venue,
+  city,
+  ticket_url as "ticketUrl",
+  act
+from shows`;
+
+function mapShow(row: Show): Show {
+  return { ...row, act: row.act === "love_bucket" ? "love_bucket" : "pierce" };
+}
+
+export async function listUpcomingShows(): Promise<Show[]> {
+  const rows = await sql<Show>(`${SHOW_SELECT} where show_date >= current_date order by show_date asc, venue asc`);
+  return rows.map(mapShow);
+}
+
+export async function listShows(): Promise<Show[]> {
+  const rows = await sql<Show>(`${SHOW_SELECT} order by show_date asc, venue asc`);
+  return rows.map(mapShow);
+}
+
+export async function createShow(input: {
+  showDate: string;
+  venue: string;
+  city: string;
+  ticketUrl: string;
+  act: ShowAct;
+}): Promise<Show> {
+  const id = `show-${randomBytes(6).toString("hex")}`;
+  await sql(
+    `insert into shows (id, show_date, venue, city, ticket_url, act) values ($1, $2, $3, $4, $5, $6)`,
+    [id, input.showDate, input.venue, input.city, input.ticketUrl, input.act],
+  );
+  return { id, ...input };
+}
+
+export async function deleteShow(id: string): Promise<boolean> {
+  const rows = await sql<{ id: string }>("delete from shows where id = $1 returning id", [id]);
+  return rows.length > 0;
 }

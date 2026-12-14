@@ -126,6 +126,73 @@ h1, h2, h3, .serif { font-family: var(--font-serif), Palatino, "Iowan Old Style"
 .shot-stage { aspect-ratio: 3 / 2; }
 .shot-hero { height: 100%; min-height: 100%; }
 .shot-img { object-fit: cover; }
+.shot-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nav-slot { display: contents; }
+.nav-toggle {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--gold-soft);
+  background: transparent;
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.hub-tile {
+  position: relative;
+  grid-column: span 2;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: var(--cream);
+  text-decoration: none;
+  background: #140e0b;
+}
+.hub-tile:nth-child(4),
+.hub-tile:nth-child(5) { grid-column: span 3; }
+.hub-tile span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.2rem 1rem 0.95rem;
+  background: linear-gradient(transparent, rgba(12, 8, 6, 0.84));
+  font-family: var(--font-serif), Palatino, serif;
+  font-size: clamp(1.45rem, 2vw, 2.05rem);
+  line-height: 1.05;
+}
+.follow-block { margin-top: 2rem; }
+.follow-block h2 { margin: 0 0 0.8rem; font-size: clamp(2rem, 4vw, 2.8rem); }
+.follow { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.follow a {
+  flex: 1 1 200px;
+  text-align: center;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 0.95rem 1.2rem;
+  font-size: 1.15rem;
+}
+.follow a:hover { background: #3c2b22; }
+.show-list, .show-admin { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.show-list li, .show-admin li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(60, 43, 34, 0.15);
+}
+.show-list strong { display: block; font-family: var(--font-serif), Palatino, serif; font-size: 1.45rem; }
+.show-list a { color: #8a5a22; }
+.empty-shows { display: grid; gap: 1rem; max-width: 36rem; }
 .photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.2rem; }
 .photo-row.pair { grid-template-columns: 1fr 1fr; }
 .press-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
@@ -468,9 +535,24 @@ label.stack span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: u
 }
 @media (max-width: 680px) {
   .catalog, .downloads, .bio-grid, .kpis, .split, .details-grid { grid-template-columns: 1fr; }
-  .site-header, .desk-header { flex-wrap: wrap; align-items: flex-start; }
-  .site-header .nav, .desk-header .nav { width: 100%; }
-  .nav-tabs { flex-wrap: wrap; overflow: visible; }
+  .site-header, .desk-header { flex-wrap: wrap; align-items: center; }
+  .desk-header .nav { width: 100%; }
+  .nav-toggle { display: inline-flex; margin-left: auto; }
+  .site-header .nav-tabs {
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+    gap: 0;
+    padding-top: 0.4rem;
+  }
+  .site-header .nav-tabs.is-open { display: flex; }
+  .site-header .nav-tabs a {
+    border-radius: 0;
+    padding: 0.7rem 0.1rem;
+    border-bottom: 1px solid rgba(201, 146, 42, 0.28);
+  }
   .brand { letter-spacing: 0.14em; }
   .site-header, .desk-header, .section, .band, .site-footer, .epk-hero, .desk-main, .page-intro, .artist-hero.compact { padding-left: 1.1rem; padding-right: 1.1rem; }
   .feature-card, .photo-row, .press-grid { grid-template-columns: 1fr; }
@@ -478,6 +560,8 @@ label.stack span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: u
   .hero, .artist-hero { padding: 2.4rem 1.1rem 2.6rem; }
   .artist-hero { min-height: auto; }
   .split-hero { padding: 0; }
+  .hub-grid { grid-template-columns: 1fr; }
+  .hub-tile, .hub-tile:nth-child(4), .hub-tile:nth-child(5) { grid-column: auto; aspect-ratio: 16 / 9; }
   table.tracker { min-width: 0; }
   table.tracker thead { display: none; }
   table.tracker tr { display: block; border-bottom: 8px solid var(--cream); }

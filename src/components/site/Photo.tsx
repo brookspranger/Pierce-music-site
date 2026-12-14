@@ -13,7 +13,7 @@ export function Photo({
   position?: string;
   priority?: boolean;
   sizes?: string;
-  frame?: "portrait" | "stage" | "hero";
+  frame?: "portrait" | "stage" | "hero" | "fill";
 }) {
   return (
     <div className={`shot shot-${frame}`}>

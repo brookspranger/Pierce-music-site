@@ -42,7 +42,7 @@ export default function LoveBucketPage() {
           </article>
         </div>
         <div className="cta-row">
-          <Link className="button" href="/music">Hear the records</Link>
+          <Link className="button" href="/releases">Hear the records</Link>
           <Link className="button ghost" href="/epk">Press Kit / Booking</Link>
         </div>
       </section>

@@ -6,6 +6,12 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div>Pierce · Nashville, Tennessee · {SITE_DOMAIN}</div>
       <div>
+        <Link href="/about">About</Link>
+        {" · "}
+        <Link href="/shows">Shows</Link>
+        {" · "}
+        <Link href="/releases">Releases</Link>
+        {" · "}
         <a href={LINKS.instagram}>Instagram</a>
         {" · "}
         <a href={LINKS.youtubeChannel}>YouTube</a>

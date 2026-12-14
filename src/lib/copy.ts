@@ -5,7 +5,7 @@ export const LINKS = {
   appleArtist: "https://music.apple.com/us/artist/pierce/1633499198",
   bandSite: "https://www.pierceandthepurplemoon.com/",
   facebook: "https://www.facebook.com/PierceandthePurpleMoon/",
-  instagram: "https://instagram.com/alrightpierce",
+  instagram: "https://www.instagram.com/alrightpierce",
   wavMaster: "https://drive.google.com/file/d/1vtU3arB0DH6weayaOiRKwc4OlMOPQNNG/view?usp=drivesdk",
 } as const;
 
