@@ -7,7 +7,13 @@ export const LINKS = {
   facebook: "https://www.facebook.com/PierceandthePurpleMoon/",
   instagram: "https://www.instagram.com/alrightpierce",
   wavMaster: "https://drive.google.com/file/d/1vtU3arB0DH6weayaOiRKwc4OlMOPQNNG/view?usp=drivesdk",
+  loveBucketInstagram: "https://www.instagram.com/lovebucketmusic",
+  loveBucketVideo: "https://youtu.be/IqTDPGGfn_8",
+  purpleMoonApple: "https://music.apple.com/us/artist/pierce-and-the-purple-moon/1689622038",
 } as const;
+
+export const GREEN_LUNG =
+  "Green Lung Records is a recording studio founded by Pierce in Nashville in 2026, focusing on the human aspects of music and the pursuit of well-crafted art.";
 
 export const SITE_DOMAIN = "makemusicmakelove.com";
 

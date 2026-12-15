@@ -30,6 +30,7 @@ export default function PurpleMoonPage() {
           <p>He now leads Love Bucket from Nashville.</p>
         </div>
         <div className="actions">
+          <a className="button" href={LINKS.purpleMoonApple}>Listen on Apple Music</a>
           <a className="button ghost" href={LINKS.bandSite}>Band site (archive)</a>
           <a className="button ghost" href={LINKS.facebook}>Facebook (archive)</a>
         </div>

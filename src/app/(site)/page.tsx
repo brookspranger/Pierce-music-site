@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { FollowLinks } from "@/components/site/FollowLinks";
 import { Photo } from "@/components/site/Photo";
-import { LINKS } from "@/lib/copy";
+import { GREEN_LUNG, LINKS } from "@/lib/copy";
+import { WEEKLY_RESIDENCY } from "@/lib/residency";
 
 export default function HomePage() {
   return (
@@ -44,7 +45,10 @@ export default function HomePage() {
         <div className="hub-grid">
           <Link className="hub-tile" href="/shows">
             <Photo frame="fill" position="center 8%" src="/images/pierce/06-red-stage-hat-portrait.jpg" alt="" sizes="(max-width: 800px) 100vw, 30vw" />
-            <span>Upcoming Shows</span>
+            <span>
+              Upcoming Shows
+              <small>{WEEKLY_RESIDENCY.line}</small>
+            </span>
           </Link>
           <Link className="hub-tile" href="/releases">
             <Photo frame="fill" position="center 18%" src="/images/pierce/02-aviators-hollowbody-wide.jpg" alt="" sizes="(max-width: 800px) 100vw, 30vw" />
@@ -52,15 +56,24 @@ export default function HomePage() {
           </Link>
           <Link className="hub-tile" href="/love-bucket">
             <Photo frame="fill" position="center 20%" src="/images/pierce/12-shark-mural-live.jpg" alt="" sizes="(max-width: 800px) 100vw, 30vw" />
-            <span>Love Bucket</span>
+            <span>
+              Love Bucket
+              <small>@lovebucketmusic</small>
+            </span>
           </Link>
           <Link className="hub-tile" href="/purple-moon">
             <Photo frame="fill" position="66% 46%" src="/images/pierce/08-red-curtain-hat-mic.jpg" alt="" sizes="(max-width: 800px) 100vw, 40vw" />
-            <span>Pierce and the Purple Moon</span>
+            <span>
+              Pierce and the Purple Moon
+              <small>Apple Music</small>
+            </span>
           </Link>
           <Link className="hub-tile" href="/green-lung-records">
             <Photo frame="fill" position="58% 42%" src="/images/pierce/10-sunflower-slide-guitar.jpg" alt="" sizes="(max-width: 800px) 100vw, 40vw" />
-            <span>Green Lung Records</span>
+            <span>
+              Green Lung Records
+              <small>{GREEN_LUNG}</small>
+            </span>
           </Link>
         </div>
         <div className="follow-block">

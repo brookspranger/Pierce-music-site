@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { FollowLinks } from "@/components/site/FollowLinks";
 import { listUpcomingShows } from "@/lib/data";
+import { WEEKLY_RESIDENCY } from "@/lib/residency";
 import type { Show } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -33,12 +33,11 @@ export default async function ShowsPage() {
         <h1>Upcoming Shows</h1>
       </header>
       <section className="section tight">
-        {shows.length === 0 ? (
-          <div className="empty-shows">
-            <p>No shows announced yet, follow on Instagram for dates.</p>
-            <FollowLinks />
-          </div>
-        ) : (
+        <article className="residency">
+          <p className="kicker">{WEEKLY_RESIDENCY.label}</p>
+          <p>{WEEKLY_RESIDENCY.line}</p>
+        </article>
+        {shows.length > 0 ? (
           <ul className="show-list">
             {shows.map((show) => (
               <li key={show.id}>
@@ -51,7 +50,7 @@ export default async function ShowsPage() {
               </li>
             ))}
           </ul>
-        )}
+        ) : null}
       </section>
     </main>
   );

@@ -10,7 +10,7 @@ const TABS = [
   { href: "/releases", label: "Releases" },
   { href: "/love-bucket", label: "Love Bucket" },
   { href: "/purple-moon", label: "Purple Moon" },
-  { href: "/green-lung-records", label: "Green Lung Records" },
+  { href: "/green-lung-records", label: "Green Lung Studio" },
   { href: "/epk", label: "Press Kit" },
 ] as const;
 

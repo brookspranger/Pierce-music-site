@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Photo } from "@/components/site/Photo";
+import { LINKS } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "Love Bucket — Pierce",
@@ -41,8 +42,19 @@ export default function LoveBucketPage() {
             </p>
           </article>
         </div>
+        <div className="player" style={{ marginTop: "1.2rem" }}>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/IqTDPGGfn_8"
+            title="Love Bucket"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
         <div className="cta-row">
-          <Link className="button" href="/releases">Hear the records</Link>
+          <a className="button" href={LINKS.loveBucketInstagram}>Instagram @lovebucketmusic</a>
+          <a className="button ghost" href={LINKS.loveBucketVideo}>YouTube</a>
+          <Link className="button ghost" href="/releases">Hear the records</Link>
           <Link className="button ghost" href="/epk">Press Kit / Booking</Link>
         </div>
       </section>
