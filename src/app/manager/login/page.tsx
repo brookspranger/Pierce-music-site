@@ -14,7 +14,6 @@ export default async function LoginPage() {
       <div className="login-card">
         <p className="kicker">Private desk</p>
         <h1>{ready ? "Manager login" : "Set up the desk"}</h1>
-        <p>For the people working Pierce&apos;s release. Fans stay on the public site.</p>
         {ready ? <LoginForm /> : <SetupForm />}
         <p className="note">
           <a href="/">Back to Pierce</a>
